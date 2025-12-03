@@ -1,0 +1,18 @@
+<div class="list-box">
+  <form (ngSubmit)="addItem()">
+    <input
+      type="text"
+      [(ngModel)]="newItem"
+      name="newItem"
+      placeholder="Wpisz tekst"
+    />
+    <button type="submit">Dodaj</button>
+  </form>
+
+  <ul>
+    <li *ngFor="let item of items; let i = index">
+      {{ item }}
+      <a href="#" (click)="$event.preventDefault(); removeItem(i)">usuń</a>
+    </li>
+  </ul>
+</div>

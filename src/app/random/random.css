@@ -1,0 +1,15 @@
+.random-box {
+  border: 1px solid #aaa;
+  padding: 10px;
+  margin: 10px;
+}
+
+.low {
+  color: green;
+  font-weight: bold;
+}
+
+.high {
+  color: red;
+  font-weight: bold;
+}

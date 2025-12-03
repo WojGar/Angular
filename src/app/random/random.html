@@ -1,0 +1,9 @@
+<div class="random-box">
+  <p>Maks: {{ max }}</p>
+  <button (click)="generate()">Generuj liczbę</button>
+
+  <div *ngIf="currentValue !== null">
+    <p>Wylosowano: {{ currentValue }}</p>
+    <p [ngClass]="commentClass">{{ comment }}</p>
+  </div>
+</div>
