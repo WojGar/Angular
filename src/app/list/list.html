@@ -1,20 +1,35 @@
 <h2>Lista osób</h2>
 
-<button routerLink="/add">Dodaj nową osobę</button>
+<mat-card class="list-card">
+  <div class="list-header">
+    <button mat-raised-button color="primary" routerLink="/add">
+      Dodaj nową osobę
+    </button>
+  </div>
 
-<div *ngIf="persons.length === 0">
-  <p>Brak danych. Dodaj pierwszą osobę.</p>
-</div>
+  <div *ngIf="persons.length === 0" class="empty-info">
+    <p>Brak danych. Dodaj pierwszą osobę.</p>
+  </div>
 
-<ul *ngIf="persons.length > 0">
-  <li *ngFor="let person of persons; let i = index">
-    <strong>{{ person.firstName }} {{ person.familyName }}</strong>
-    – wiek: {{ person.age || 'brak' }},
-    {{ person.address?.city || 'brak miasta' }}
+  <ul *ngIf="persons.length > 0" class="person-list">
+    <li *ngFor="let person of persons; let i = index" class="person-item">
+      <div class="person-main">
+        <strong>{{ person.firstName }} {{ person.familyName }}</strong>
+        <span class="person-meta">
+          wiek: {{ person.age || 'brak' }},
+          {{ person.address?.city || 'brak miasta' }}
+        </span>
+      </div>
 
-    |
-    <a [routerLink]="['/details', i]">Szczegóły</a>
-    |
-    <button (click)="delete(i)">Usuń</button>
-  </li>
-</ul>
+      <div class="person-actions">
+        <button mat-stroked-button color="primary" [routerLink]="['/details', i]">
+          Szczegóły
+        </button>
+
+        <button mat-flat-button color="warn" (click)="delete(i)">
+          Usuń
+        </button>
+      </div>
+    </li>
+  </ul>
+</mat-card>

@@ -1,10 +1,10 @@
-<h1>Lista osób – LocalStorage</h1>
+<mat-toolbar color="primary" class="app-toolbar">
+  <span>Lista osób</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="">Lista</button>
+  <button mat-button routerLink="/add">Dodaj osobę</button>
+</mat-toolbar>
 
-<nav>
-  <a routerLink="">Lista</a> |
-  <a routerLink="/add">Dodaj osobę</a>
-</nav>
-
-<hr />
-
-<router-outlet></router-outlet>
+<div class="app-content">
+  <router-outlet></router-outlet>
+</div>
