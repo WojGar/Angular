@@ -1,0 +1,45 @@
+<h2>Lista osób</h2>
+
+<mat-card class="list-card">
+  <div class="list-header">
+    <button mat-raised-button color="primary" routerLink="/add">
+      Dodaj nową osobę
+    </button>
+  </div>
+
+  <p *ngIf="error" style="color:red">{{ error }}</p>
+
+  <div *ngIf="persons.length === 0" class="empty-info">
+    <p>Brak danych. Dodaj pierwszą osobę.</p>
+  </div>
+
+  <ul *ngIf="persons.length > 0" class="person-list">
+    <li *ngFor="let person of persons" class="person-item">
+      <div class="person-main">
+        <strong>{{ person.firstName }} {{ person.familyName }}</strong>
+        <span class="person-meta">
+          wiek: {{ person.age || 'brak' }},
+          {{ person.address?.city || 'brak miasta' }}
+        </span>
+      </div>
+
+      <div class="person-actions">
+        <button
+          mat-stroked-button
+          color="primary"
+          [routerLink]="['/details', person.id]"
+        >
+          Szczegóły
+        </button>
+
+        <button
+          mat-flat-button
+          color="warn"
+          (click)="delete(person.id)"
+        >
+          Usuń
+        </button>
+      </div>
+    </li>
+  </ul>
+</mat-card>

@@ -1,0 +1,46 @@
+<mat-card class="form-card">
+  <h2>Dodaj nową osobę</h2>
+
+  <form (ngSubmit)="save()" class="person-form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Imię</mat-label>
+      <input matInput type="text" [(ngModel)]="person.firstName" name="firstName" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nazwisko</mat-label>
+      <input matInput type="text" [(ngModel)]="person.familyName" name="familyName" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Wiek</mat-label>
+      <input matInput type="number" [(ngModel)]="person.age" name="age" />
+    </mat-form-field>
+
+    <h3>Adres</h3>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Miasto</mat-label>
+      <input matInput type="text" [(ngModel)]="person.address.city" name="city" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Ulica</mat-label>
+      <input matInput type="text" [(ngModel)]="person.address.street" name="street" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Kod pocztowy</mat-label>
+      <input matInput type="text" [(ngModel)]="person.address.postCode" name="postCode" />
+    </mat-form-field>
+
+    <div class="buttons">
+      <button mat-raised-button color="primary" type="submit">
+        Zapisz
+      </button>
+      <button mat-stroked-button color="accent" type="button" routerLink="/">
+        Anuluj
+      </button>
+    </div>
+  </form>
+</mat-card>

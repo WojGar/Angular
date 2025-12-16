@@ -1,0 +1,47 @@
+.list-card {
+  margin-top: 16px;
+  padding: 16px;
+}
+
+.list-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+.person-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.person-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.person-item:last-child {
+  border-bottom: none;
+}
+
+.person-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.person-meta {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.person-actions button {
+  margin-left: 8px;
+}
+
+.empty-info {
+  text-align: center;
+  color: gray;
+}
